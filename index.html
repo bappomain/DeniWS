@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DENI — Premium Car Wash &amp; Detailing</title>
+<meta name="description" content="Deni Car Wash & Detailing — hand wash, ceramic coating, paint correction and full interior detailing. Your car, reborn." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #05070c;
+    --bg-soft: #0a0e16;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-2: rgba(255, 255, 255, 0.07);
+    --stroke: rgba(255, 255, 255, 0.09);
+    --text: #eef2f8;
+    --muted: #94a0b4;
+    --accent: #38e1ff;
+    --accent-2: #6a7bff;
+    --gradient: linear-gradient(120deg, #38e1ff, #6a7bff 60%, #b06aff);
+    --radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .logo { font-family: "Sora", sans-serif; }
+
+  ::selection { background: rgba(56, 225, 255, 0.35); }
+
+  .wrap { width: min(1160px, 92%); margin: 0 auto; }
+
+  .grad-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    transition: background 0.35s ease, box-shadow 0.35s ease;
+  }
+  nav.scrolled {
+    background: rgba(5, 7, 12, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 1px 0 var(--stroke);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 34px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .btn-primary {
+    background: var(--gradient);
+    color: #04121a;
+    box-shadow: 0 8px 30px rgba(56, 225, 255, 0.28);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(56, 225, 255, 0.42);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--stroke);
+  }
+  .btn-ghost:hover { background: var(--surface-2); transform: translateY(-2px); }
+  .nav-cta { padding: 10px 22px; font-size: 0.88rem; }
+
+  /* ---------- Hero ---------- */
+  header {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.5;
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 560px; height: 560px; background: #1450ff44; top: -160px; right: -120px; }
+  .orb-2 { width: 480px; height: 480px; background: #38e1ff33; bottom: -180px; left: -140px; animation-delay: -5s; }
+  .orb-3 { width: 320px; height: 320px; background: #b06aff2e; top: 38%; left: 52%; animation-delay: -9s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, -50px) scale(1.12); }
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, black 30%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; padding: 140px 0 90px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.78); }
+  }
+
+  h1 {
+    font-size: clamp(2.9rem, 7.4vw, 5.6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+  .shine {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(120deg, #38e1ff, #6a7bff 45%, #eef2f8 50%, #6a7bff 55%, #b06aff);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 5.5s linear infinite;
+  }
+  @keyframes shine {
+    from { background-position: 200% 0; }
+    to   { background-position: -40% 0; }
+  }
+
+  .hero-sub {
+    margin-top: 26px;
+    font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .hero-actions { margin-top: 42px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .hero-stats {
+    margin-top: 72px;
+    display: flex;
+    gap: 56px;
+    flex-wrap: wrap;
+  }
+  .stat b {
+    display: block;
+    font-family: "Sora", sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  .stat span { color: var(--muted); font-size: 0.88rem; }
+
+  /* ---------- Hero car ---------- */
+  .hero-car { margin-top: 64px; position: relative; }
+  .hero-car svg { width: min(780px, 100%); height: auto; display: block; margin: 0 auto; overflow: visible; }
+  .underglow { animation: glowPulse 4.5s ease-in-out infinite; }
+  @keyframes glowPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  .spokes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(-360deg); } }
+  .shine-bar { animation: sweep 6s ease-in-out infinite; }
+  @keyframes sweep {
+    0%, 12% { transform: translateX(-240px) skewX(-18deg); }
+    65%, 100% { transform: translateX(1000px) skewX(-18deg); }
+  }
+  .speed-line { opacity: 0; animation: whoosh 2.6s ease-in-out infinite; }
+  .speed-line:nth-child(2) { animation-delay: 0.9s; }
+  .speed-line:nth-child(3) { animation-delay: 1.7s; }
+  @keyframes whoosh {
+    0% { transform: translateX(-60px); opacity: 0; }
+    25% { opacity: 0.5; }
+    100% { transform: translateX(180px); opacity: 0; }
+  }
+
+  /* ---------- Brand marquee ---------- */
+  .marquee-strip {
+    border-top: 1px solid var(--stroke);
+    border-bottom: 1px solid var(--stroke);
+    background: var(--bg-soft);
+    padding: 26px 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee-track span {
+    font-family: "Sora", sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-right: 56px;
+  }
+  .marquee-track .sep { color: var(--accent); font-size: 0.66rem; letter-spacing: 0; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- Before / After slider ---------- */
+  .ba {
+    position: relative;
+    border-radius: 24px;
+    border: 1px solid var(--stroke);
+    background: radial-gradient(ellipse at 50% 120%, rgba(56, 225, 255, 0.06), transparent 60%), var(--surface);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+    --pos: 50%;
+  }
+  .ba-stage { padding: 56px 5% 34px; }
+  .ba-stage svg { width: 100%; height: auto; display: block; }
+  .ba-after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--pos));
+    background: linear-gradient(165deg, rgba(56, 225, 255, 0.06), transparent 55%), var(--bg-soft);
+  }
+  .ba-before .car-filter { filter: saturate(0.22) brightness(0.52) contrast(0.92) sepia(0.32); }
+  .ba-label {
+    position: absolute;
+    top: 20px;
+    z-index: 3;
+    font-family: "Sora", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    padding: 7px 16px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .ba-label.before { left: 20px; background: rgba(255, 255, 255, 0.07); color: var(--muted); border: 1px solid var(--stroke); }
+  .ba-label.after { right: 20px; background: var(--gradient); color: #04121a; }
+  .ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--gradient);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ba-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(5, 7, 12, 0.82);
+    border: 1.5px solid var(--accent);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 26px rgba(56, 225, 255, 0.4);
+  }
+  .ba-knob svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ba-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 18px; }
+  .sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  .sparkle:nth-child(2) { animation-delay: 0.7s; }
+  .sparkle:nth-child(3) { animation-delay: 1.4s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.6); }
+    50% { opacity: 0.95; transform: scale(1.15); }
+  }
+
+  /* ---------- Vehicle types ---------- */
+  .vehicles-note { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 60px 0 22px; }
+  .vehicles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+    gap: 12px;
+  }
+  .vehicle {
+    text-align: center;
+    padding: 26px 14px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--stroke);
+    background: var(--surface);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .vehicle:hover { transform: translateY(-4px); border-color: rgba(56, 225, 255, 0.32); }
+  .vehicle svg {
+    width: 68px;
+    height: 42px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 12px;
+  }
+  .vehicle b { display: block; font-size: 0.92rem; }
+  .vehicle span { color: var(--muted); font-size: 0.8rem; }
+
+  /* ---------- Sections ---------- */
+  section { position: relative; padding: 110px 0; }
+  .section-head { max-width: 620px; margin-bottom: 64px; }
+  .kicker {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-top: 14px;
+    line-height: 1.15;
+  }
+  .section-head p { color: var(--muted); margin-top: 16px; }
+
+  /* ---------- Services ---------- */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    padding: 34px 30px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 225, 255, 0.1), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .card:hover { transform: translateY(-6px); border-color: rgba(56, 225, 255, 0.32); }
+  .card:hover::before { opacity: 1; }
+  .card .icon {
+    width: 54px; height: 54px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, rgba(56,225,255,0.16), rgba(106,123,255,0.14));
+    border: 1px solid rgba(56, 225, 255, 0.22);
+    margin-bottom: 22px;
+  }
+  .card .icon svg { width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 0.94rem; }
+
+  /* ---------- Process ---------- */
+  #process { background: var(--bg-soft); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    counter-reset: step;
+  }
+  .step {
+    padding: 30px 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--stroke);
+    background: var(--surface);
+  }
+  .step::before {
+    counter-increment: step;
+    content: "0" counter(step);
+    font-family: "Sora", sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: block;
+    margin-bottom: 14px;
+  }
+  .step h3 { font-size: 1.06rem; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 0.9rem; }
+
+  /* ---------- Pricing ---------- */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+  .price-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: 24px;
+    padding: 40px 34px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .price-card:hover { transform: translateY(-6px); }
+  .price-card.featured {
+    background: linear-gradient(170deg, rgba(56,225,255,0.09), rgba(106,123,255,0.05) 55%, var(--surface));
+    border-color: rgba(56, 225, 255, 0.42);
+    box-shadow: 0 24px 70px -28px rgba(56, 225, 255, 0.4);
+  }
+  .badge {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient);
+    color: #04121a;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .price-card h3 { font-size: 1.15rem; letter-spacing: 0.02em; }
+  .price {
+    margin: 20px 0 6px;
+    font-family: "Sora", sans-serif;
+    font-size: 3.1rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .price sup { font-size: 1.3rem; font-weight: 600; margin-right: 3px; }
+  .per { color: var(--muted); font-size: 0.85rem; margin-bottom: 26px; }
+  .price-card ul { list-style: none; margin-bottom: 34px; flex: 1; }
+  .price-card li {
+    color: var(--muted);
+    font-size: 0.93rem;
+    padding: 8px 0 8px 30px;
+    position: relative;
+  }
+  .price-card li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px;
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    background:
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2338e1ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>') center/11px no-repeat,
+      rgba(56, 225, 255, 0.12);
+  }
+  .price-card .btn { text-align: center; }
+
+  /* ---------- Testimonials ---------- */
+  #reviews { background: var(--bg-soft); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+  .review {
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    padding: 32px 30px;
+  }
+  .stars { color: #ffc94d; letter-spacing: 3px; margin-bottom: 16px; font-size: 0.95rem; }
+  .review p { color: var(--text); font-size: 0.97rem; margin-bottom: 22px; }
+  .reviewer { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: "Sora", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #04121a;
+    background: var(--gradient);
+  }
+  .reviewer b { display: block; font-size: 0.94rem; }
+  .reviewer span { color: var(--muted); font-size: 0.82rem; }
+
+  /* ---------- Booking ---------- */
+  .booking {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .booking-info h2 { margin-bottom: 18px; }
+  .booking-info > p { color: var(--muted); margin-bottom: 36px; }
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--stroke);
+  }
+  .contact-line svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .contact-line span { color: var(--muted); font-size: 0.95rem; }
+  .contact-line b { color: var(--text); font-weight: 600; }
+
+  form {
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: 24px;
+    padding: 40px 36px;
+    backdrop-filter: blur(8px);
+  }
+  .field { margin-bottom: 20px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  select { appearance: none; background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2394a0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'); background-repeat: no-repeat; background-position: right 14px center; background-size: 16px; }
+  select option { background: var(--bg-soft); color: var(--text); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 225, 255, 0.15);
+  }
+  form .btn { width: 100%; margin-top: 6px; }
+  .form-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 16px; }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .form-success .check {
+    width: 72px; height: 72px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(56, 225, 255, 0.12);
+    border: 1px solid rgba(56, 225, 255, 0.4);
+  }
+  .form-success .check svg { width: 34px; height: 34px; stroke: var(--accent); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .form-success h3 { font-size: 1.4rem; margin-bottom: 10px; }
+  .form-success p { color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--stroke);
+    padding: 44px 0;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  footer p { color: var(--muted); font-size: 0.86rem; }
+  .footer-links { display: flex; gap: 26px; }
+  .footer-links a { color: var(--muted); font-size: 0.86rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .booking { grid-template-columns: 1fr; gap: 44px; }
+    section { padding: 80px 0; }
+    .hero-stats { gap: 36px; }
+  }
+  @media (max-width: 520px) {
+    .field-row { grid-template-columns: 1fr; }
+    form { padding: 30px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">DENI<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#transform">Results</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a class="btn btn-primary nav-cta" href="#book">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="wrap hero-content">
+    <div class="eyebrow"><span class="dot"></span> Now taking bookings · Open 7 days</div>
+    <h1>Your car,<br /><span class="shine">reborn.</span></h1>
+    <p class="hero-sub">Hand wash, deep interior detailing, paint correction and ceramic coating — obsessive care for people who love their cars. In and out looking better than the day you bought it.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#book">Book a Detail</a>
+      <a class="btn btn-ghost" href="#pricing">View Pricing</a>
+    </div>
+    <div class="hero-car" aria-hidden="true">
+      <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#33436a"/>
+            <stop offset="0.45" stop-color="#151d31"/>
+            <stop offset="1" stop-color="#0a0f1c"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7fd8ff" stop-opacity="0.5"/>
+            <stop offset="1" stop-color="#182338" stop-opacity="0.92"/>
+          </linearGradient>
+          <linearGradient id="rimGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9fb4d8"/>
+            <stop offset="1" stop-color="#3a4a68"/>
+          </linearGradient>
+          <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.22"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beamGrad" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stop-color="#38e1ff" stop-opacity="0.3"/>
+            <stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="glowGrad" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#38e1ff" stop-opacity="0.5"/>
+            <stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="bodyClip"><path d="M54 190 C52 180 56 170 66 163 L72 158 C140 148 210 145 276 143 C286 142 294 137 302 129 L338 101 C346 95 358 93 372 93 L468 93 C482 93 494 100 504 112 L524 133 C534 139 548 141 564 141 L680 141 C696 142 704 147 706 157 L708 182 C708 192 700 198 688 199 L644 204 A54 54 0 0 0 536 204 L254 204 A54 54 0 0 0 146 204 L88 204 C66 204 52 198 54 190 Z"/></clipPath>
+        </defs>
+
+        <g stroke="#38e1ff" stroke-width="2" stroke-linecap="round">
+          <line class="speed-line" x1="620" y1="112" x2="742" y2="112"/>
+          <line class="speed-line" x1="648" y1="148" x2="752" y2="148"/>
+          <line class="speed-line" x1="632" y1="182" x2="746" y2="182"/>
+        </g>
+
+        <ellipse class="underglow" cx="380" cy="250" rx="330" ry="16" fill="url(#glowGrad)"/>
+        <polygon points="64,154 -70,138 -70,186 68,174" fill="url(#beamGrad)"/>
+
+        <g id="carArt">
+          <path id="carBody" d="M54 190 C52 180 56 170 66 163 L72 158 C140 148 210 145 276 143 C286 142 294 137 302 129 L338 101 C346 95 358 93 372 93 L468 93 C482 93 494 100 504 112 L524 133 C534 139 548 141 564 141 L680 141 C696 142 704 147 706 157 L708 182 C708 192 700 198 688 199 L644 204 A54 54 0 0 0 536 204 L254 204 A54 54 0 0 0 146 204 L88 204 C66 204 52 198 54 190 Z" fill="url(#paint)" stroke="rgba(130,170,230,0.28)" stroke-width="1.5"/>
+          <path d="M296 142 L344 106 L456 104 C468 104 478 111 486 121 L496 132 L480 140 Z" fill="url(#glassGrad)"/>
+          <path d="M398 105 L394 142" stroke="rgba(10,15,28,0.85)" stroke-width="5"/>
+          <path d="M414 142 C412 166 412 186 416 202" stroke="rgba(130,170,230,0.18)" stroke-width="1.5" fill="none"/>
+          <path d="M72 158 C140 148 210 145 276 143" stroke="rgba(130,170,230,0.22)" stroke-width="1.5" fill="none"/>
+          <path d="M84 168 L682 161" stroke="rgba(130,170,230,0.12)" stroke-width="1.5" fill="none"/>
+          <rect x="350" y="150" width="26" height="5" rx="2.5" fill="rgba(160,190,235,0.4)"/>
+          <path d="M66 158 L102 154 L101 164 L68 166 Z" fill="#bfefff" opacity="0.9"/>
+          <path d="M692 147 L706 151 C710 161 710 172 706 180 L692 177 Z" fill="#ff5470" opacity="0.8"/>
+          <g>
+            <circle cx="200" cy="206" r="42" fill="#0a0d13" stroke="#232c3e" stroke-width="3"/>
+            <circle cx="200" cy="206" r="24" fill="#101623" stroke="url(#rimGrad)" stroke-width="3"/>
+            <g class="spokes" stroke="url(#rimGrad)" stroke-width="3">
+              <line x1="200" y1="188" x2="200" y2="224"/>
+              <line x1="182" y1="206" x2="218" y2="206"/>
+              <line x1="187" y1="193" x2="213" y2="219"/>
+              <line x1="213" y1="193" x2="187" y2="219"/>
+            </g>
+            <circle cx="200" cy="206" r="6" fill="#38e1ff"/>
+          </g>
+          <g>
+            <circle cx="590" cy="206" r="42" fill="#0a0d13" stroke="#232c3e" stroke-width="3"/>
+            <circle cx="590" cy="206" r="24" fill="#101623" stroke="url(#rimGrad)" stroke-width="3"/>
+            <g class="spokes" stroke="url(#rimGrad)" stroke-width="3">
+              <line x1="590" y1="188" x2="590" y2="224"/>
+              <line x1="572" y1="206" x2="608" y2="206"/>
+              <line x1="577" y1="193" x2="603" y2="219"/>
+              <line x1="603" y1="193" x2="577" y2="219"/>
+            </g>
+            <circle cx="590" cy="206" r="6" fill="#38e1ff"/>
+          </g>
+        </g>
+        <g clip-path="url(#bodyClip)"><rect class="shine-bar" x="0" y="60" width="130" height="160" fill="url(#shineGrad)"/></g>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b class="grad-text" data-count="4800">0</b><span>cars detailed</span></div>
+      <div class="stat"><b><span class="grad-text" data-count="9" data-suffix="+">0</span></b><span>years of experience</span></div>
+      <div class="stat"><b><span class="grad-text" data-count="9" data-prefix="4.">0</span></b><span>★ average rating</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span>PORSCHE</span><span class="sep">✦</span><span>BMW</span><span class="sep">✦</span><span>MERCEDES-AMG</span><span class="sep">✦</span><span>AUDI</span><span class="sep">✦</span><span>TESLA</span><span class="sep">✦</span><span>RANGE ROVER</span><span class="sep">✦</span><span>FERRARI</span><span class="sep">✦</span><span>LEXUS</span><span class="sep">✦</span>
+    <span>PORSCHE</span><span class="sep">✦</span><span>BMW</span><span class="sep">✦</span><span>MERCEDES-AMG</span><span class="sep">✦</span><span>AUDI</span><span class="sep">✦</span><span>TESLA</span><span class="sep">✦</span><span>RANGE ROVER</span><span class="sep">✦</span><span>FERRARI</span><span class="sep">✦</span><span>LEXUS</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">What we do</div>
+      <h2>Every inch. Every time.</h2>
+      <p>From a quick refresh to a full showroom transformation — pick the treatment your car deserves.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card reveal" style="--d:.0s">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2.7c3.5 4.4 6 7.9 6 11a6 6 0 0 1-12 0c0-3.1 2.5-6.6 6-11Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+        <h3>Signature Hand Wash</h3>
+        <p>Two-bucket method, pH-neutral foam and plush microfiber. Zero swirl marks, guaranteed — no automated brushes, ever.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/><path d="M7 12h10M7 16h6"/></svg></div>
+        <h3>Interior Deep Clean</h3>
+        <p>Steam extraction, leather conditioning and every vent, seam and crevice detailed by hand. Smells like new — because it basically is.</p>
+      </div>
+      <div class="card reveal" style="--d:.16s">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.9L19 9l-4 3.6 1.2 5.4L12 15l-4.2 3 1.2-5.4L5 9l4.8-1.1L12 3Z"/></svg></div>
+        <h3>Ceramic Coating</h3>
+        <p>9H professional-grade ceramic protection. Years of gloss, hydrophobic beading and defense against UV, salt and grime.</p>
+      </div>
+      <div class="card reveal" style="--d:.0s">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg></div>
+        <h3>Wheel &amp; Tire Care</h3>
+        <p>Iron decontamination, barrel-deep cleaning, ceramic wheel sealant and a rich satin tire dressing that lasts.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20L18.5 5.5a2.1 2.1 0 0 1 3 3L7 23l-4 1 1-4Z"/><path d="M15.5 8.5l3 3"/></svg></div>
+        <h3>Paint Correction</h3>
+        <p>Multi-stage machine polishing that erases swirls, scratches and oxidation. Mirror-depth gloss your phone camera can't capture.</p>
+      </div>
+      <div class="card reveal" style="--d:.16s">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3L12 3Z"/><path d="M12 12l7.5-4.7M12 12v9M12 12L4.5 7.3"/></svg></div>
+        <h3>Full Showroom Detail</h3>
+        <p>The complete works — exterior, interior, engine bay and glass. Delivered back to you in genuinely better-than-new condition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transform">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">The Deni difference</div>
+      <h2>Drag to see the difference.</h2>
+      <p>Same car, one Signature detail apart. Slide the handle and watch three years of road grime disappear.</p>
+    </div>
+    <div class="ba reveal" id="ba">
+      <div class="ba-stage ba-before">
+        <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="bodyClipBA"><path d="M54 190 C52 180 56 170 66 163 L72 158 C140 148 210 145 276 143 C286 142 294 137 302 129 L338 101 C346 95 358 93 372 93 L468 93 C482 93 494 100 504 112 L524 133 C534 139 548 141 564 141 L680 141 C696 142 704 147 706 157 L708 182 C708 192 700 198 688 199 L644 204 A54 54 0 0 0 536 204 L254 204 A54 54 0 0 0 146 204 L88 204 C66 204 52 198 54 190 Z"/></clipPath>
+          </defs>
+          <g class="car-filter"><use href="#carArt"/></g>
+          <g clip-path="url(#bodyClipBA)" fill="#6b5a3e" opacity="0.45">
+            <ellipse cx="130" cy="180" rx="46" ry="16"/>
+            <ellipse cx="320" cy="168" rx="60" ry="12"/>
+            <ellipse cx="470" cy="150" rx="42" ry="10"/>
+            <ellipse cx="660" cy="176" rx="48" ry="14"/>
+            <ellipse cx="260" cy="196" rx="70" ry="8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ba-after">
+        <div class="ba-stage">
+          <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="underglow" cx="380" cy="250" rx="330" ry="16" fill="url(#glowGrad)"/>
+            <use href="#carArt"/>
+            <g fill="#dff6ff">
+              <path class="sparkle" d="M290 66 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z"/>
+              <path class="sparkle" d="M520 96 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5 -7.5 -7.5 -2.5 7.5 -2.5 Z"/>
+              <path class="sparkle" d="M120 150 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5 -7.5 -7.5 -2.5 7.5 -2.5 Z"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="ba-label before">BEFORE</div>
+      <div class="ba-label after">AFTER</div>
+      <div class="ba-handle">
+        <div class="ba-knob">
+          <svg viewBox="0 0 24 24"><polyline points="9 6 3 12 9 18"/><polyline points="15 6 21 12 15 18"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="ba-hint reveal">Drag the slider — or tap anywhere on the card.</div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">How it works</div>
+      <h2>Effortless for you.<br />Obsessive from us.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal" style="--d:.0s">
+        <h3>Book online</h3>
+        <p>Pick a package and a time that suits you. Takes under a minute.</p>
+      </div>
+      <div class="step reveal" style="--d:.08s">
+        <h3>Drop off &amp; relax</h3>
+        <p>Hand us the keys — or grab an espresso in our lounge while you wait.</p>
+      </div>
+      <div class="step reveal" style="--d:.16s">
+        <h3>We work our magic</h3>
+        <p>Trained detailers, premium products, and a checklist we never skip.</p>
+      </div>
+      <div class="step reveal" style="--d:.24s">
+        <h3>Drive away stunned</h3>
+        <p>Walk-around inspection with you before the keys go back in your hand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Pricing</div>
+      <h2>Simple packages.<br />Serious results.</h2>
+      <p>No hidden extras. Every package includes hand wash, hand dry and a final quality inspection.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal" style="--d:.0s">
+        <h3>EXPRESS</h3>
+        <div class="price"><sup>$</sup>29</div>
+        <div class="per">~45 minutes</div>
+        <ul>
+          <li>Signature exterior hand wash</li>
+          <li>Wheel faces &amp; tire shine</li>
+          <li>Interior vacuum</li>
+          <li>Windows in &amp; out</li>
+          <li>Spray wax finish</li>
+        </ul>
+        <a class="btn btn-ghost" href="#book">Choose Express</a>
+      </div>
+      <div class="price-card featured reveal" style="--d:.1s">
+        <div class="badge">Most Popular</div>
+        <h3>SIGNATURE</h3>
+        <div class="price"><sup>$</sup>79</div>
+        <div class="per">~2 hours</div>
+        <ul>
+          <li>Everything in Express</li>
+          <li>Clay bar decontamination</li>
+          <li>Interior deep clean &amp; steam</li>
+          <li>Leather / trim conditioning</li>
+          <li>6-month paint sealant</li>
+          <li>Engine bay wipe-down</li>
+        </ul>
+        <a class="btn btn-primary" href="#book">Choose Signature</a>
+      </div>
+      <div class="price-card reveal" style="--d:.2s">
+        <h3>SHOWROOM</h3>
+        <div class="price"><sup>$</sup>199</div>
+        <div class="per">half-day service</div>
+        <ul>
+          <li>Everything in Signature</li>
+          <li>Single-stage paint correction</li>
+          <li>12-month ceramic top coat</li>
+          <li>Headlight restoration</li>
+          <li>Odor elimination treatment</li>
+          <li>Erotic massage included</li>
+          <li>Free Express wash next month</li>
+        </ul>
+        <a class="btn btn-ghost" href="#book">Choose Showroom</a>
+      </div>
+    </div>
+    <div class="vehicles-note reveal">Every body style welcome — larger vehicles take a little longer, so pricing adjusts fairly:</div>
+    <div class="vehicles reveal">
+      <div class="vehicle">
+        <svg viewBox="0 0 64 40"><path d="M5 29c0-3 4-5 10-6l6-7c5-3 16-3 21 0l5 6c6 1 12 3 12 7l-2 3h-5"/><path d="M23 32h18"/><circle cx="17" cy="32" r="5"/><circle cx="47" cy="32" r="5"/></svg>
+        <b>Sedan / Coupe</b><span>base price</span>
+      </div>
+      <div class="vehicle">
+        <svg viewBox="0 0 64 40"><path d="M6 32v-9c0-2 2-4 5-4l4-8c2-2 15-2 19 0l4 8h13c3 0 7 2 7 5v8h-5"/><path d="M23 32h18"/><circle cx="17" cy="32" r="5"/><circle cx="47" cy="32" r="5"/></svg>
+        <b>SUV / Crossover</b><span>+ $15</span>
+      </div>
+      <div class="vehicle">
+        <svg viewBox="0 0 64 40"><path d="M5 32v-8h4l5-11c1-2 3-3 5-3h9v14h29v8h-5"/><path d="M23 32h18"/><circle cx="17" cy="32" r="5"/><circle cx="47" cy="32" r="5"/></svg>
+        <b>Pickup</b><span>+ $20</span>
+      </div>
+      <div class="vehicle">
+        <svg viewBox="0 0 64 40"><path d="M6 32V13c0-2 2-4 4-4h28l15 11c3 1 4 3 4 5v7h-5"/><path d="M23 32h18"/><circle cx="17" cy="32" r="5"/><circle cx="47" cy="32" r="5"/></svg>
+        <b>Van / 7-seater</b><span>+ $25</span>
+      </div>
+      <div class="vehicle">
+        <svg viewBox="0 0 64 40"><path d="M4 31c0-4 6-6 14-7l9-6c6-3 14-2 18 1l4 4c8 1 11 3 11 6l-2 3h-4"/><path d="M23 32h18"/><circle cx="17" cy="32" r="5"/><circle cx="47" cy="32" r="5"/></svg>
+        <b>Exotic / Classic</b><span>by quote</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Reviews</div>
+      <h2>Word gets around.</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review reveal" style="--d:.0s">
+        <div class="stars">★★★★★</div>
+        <p>"I've tried every detailer in the city. Nobody comes close. My 5-year-old BMW honestly looks better than it did on the dealership floor."</p>
+        <div class="reviewer">
+          <div class="avatar">MK</div>
+          <div><b>Marcus K.</b><span>BMW M340i</span></div>
+        </div>
+      </div>
+      <div class="review reveal" style="--d:.08s">
+        <div class="stars">★★★★★</div>
+        <p>"Two kids, one dog, three years of mess. The interior deep clean was a miracle. It genuinely smells and looks brand new inside."</p>
+        <div class="reviewer">
+          <div class="avatar">SR</div>
+          <div><b>Sofia R.</b><span>Volvo XC90</span></div>
+        </div>
+      </div>
+      <div class="review reveal" style="--d:.16s">
+        <div class="stars">★★★★★</div>
+        <p>"Got the ceramic coating eight months ago. Rain just rolls off, washes take ten minutes, and the gloss still stops people on the street."</p>
+        <div class="reviewer">
+          <div class="avatar">DT</div>
+          <div><b>Dario T.</b><span>Porsche 911</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap booking">
+    <div class="booking-info reveal">
+      <div class="kicker">Book now</div>
+      <h2>Ready when<br />you are.</h2>
+      <p>Reserve your spot online and we'll confirm within the hour. Walk-ins welcome, but booked cars skip the queue.</p>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span><b>128 Main Street</b> · Downtown</span>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        <span><b>(555) 012-3456</b> · call or text</span>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span><b>Mon–Sat 8:00–19:00</b> · Sun 9:00–16:00</span>
+      </div>
+    </div>
+    <div class="reveal" style="--d:.1s">
+      <form id="booking-form" novalidate>
+        <div id="form-fields">
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Alex Carter" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="(555) 000-0000" required />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="package">Package</label>
+              <select id="package" name="package">
+                <option>Express — $29</option>
+                <option selected>Signature — $79</option>
+                <option>Showroom — $199</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="car">Your car</label>
+            <input id="car" name="car" type="text" placeholder="e.g. 2021 Audi A4, black" />
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know?</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Pet hair, stubborn stains, scratches…"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Reserve My Spot</button>
+          <div class="form-note">No payment now — you pay when you pick up your car.</div>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>You're booked in!</h3>
+          <p>We'll confirm your slot by text within the hour.<br />See you soon.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="logo" href="#top">DENI<span>.</span></a>
+    <p>© 2026 Deni Car Wash &amp; Detailing. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#book">Book</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav background on scroll
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.15 }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Animated counters in hero
+  const animateCount = (el) => {
+    const target = +el.dataset.count;
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+    const dur = 1600;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(target * eased);
+      el.textContent = prefix + val.toLocaleString() + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const counterIO = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          animateCount(e.target);
+          counterIO.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.5 }
+  );
+  document.querySelectorAll("[data-count]").forEach((el) => counterIO.observe(el));
+
+  // Card cursor glow
+  document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
+
+  // Before / After slider
+  const ba = document.getElementById("ba");
+  if (ba) {
+    const setPos = (clientX) => {
+      const r = ba.getBoundingClientRect();
+      const p = Math.max(4, Math.min(96, ((clientX - r.left) / r.width) * 100));
+      ba.style.setProperty("--pos", p + "%");
+    };
+    ba.addEventListener("pointerdown", (e) => {
+      ba.setPointerCapture(e.pointerId);
+      setPos(e.clientX);
+      const move = (ev) => setPos(ev.clientX);
+      ba.addEventListener("pointermove", move);
+      ba.addEventListener("pointerup", () => ba.removeEventListener("pointermove", move), { once: true });
+    });
+  }
+
+  // Booking form (demo submit)
+  const form = document.getElementById("booking-form");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name");
+    const phone = document.getElementById("phone");
+    if (!name.value.trim() || !phone.value.trim()) {
+      (name.value.trim() ? phone : name).focus();
+      return;
+    }
+    document.getElementById("form-fields").style.display = "none";
+    document.getElementById("form-success").style.display = "block";
+  });
+
+  // Default booking date = tomorrow
+  const d = new Date(Date.now() + 86400000);
+  document.getElementById("date").value = d.toISOString().slice(0, 10);
+</script>
+
+</body>
+</html>
